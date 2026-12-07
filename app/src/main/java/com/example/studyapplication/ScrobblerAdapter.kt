@@ -1,4 +1,5 @@
 package com.example.studyapplication
+
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -6,6 +7,8 @@ import android.widget.TextView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import java.text.SimpleDateFormat
+import java.util.Locale
 
 class ScrobbleAdapter :
     ListAdapter<Scrobble, ScrobbleAdapter.Holder>(DiffCallback) {
@@ -17,9 +20,15 @@ class ScrobbleAdapter :
         private val artistName =
             view.findViewById<TextView>(R.id.artist_name)
 
+        private val scrobbleTime =
+            view.findViewById<TextView>(R.id.scrobble_time)
+
+        private val timeFormat = SimpleDateFormat("HH:mm", Locale.getDefault())
+
         fun bind(item: Scrobble) {
             trackName.text = item.name
             artistName.text = item.artist
+            scrobbleTime.text = timeFormat.format(item.time)
         }
     }
 

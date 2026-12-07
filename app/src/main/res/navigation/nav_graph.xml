@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_home">
+
+
+    <fragment
+        android:id="@+id/nav_home"
+        android:name="com.example.studyapplication.HomeFragment"
+        android:label="Главная"
+        tools:layout="@layout/fragment_home" >
+        <action
+            android:id="@+id/action_nav_home_to_nav_history"
+            app:destination="@id/nav_history" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_history"
+        android:name="com.example.studyapplication.HistoryFragment"
+        android:label="История"
+        tools:layout="@layout/fragment_history" />
+
+    <fragment
+        android:id="@+id/nav_stats"
+        android:name="com.example.studyapplication.StatsFragment"
+        android:label="Статистика"
+        tools:layout="@layout/fragment_stats"
+        >
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_account"
+        android:name="com.example.studyapplication.AccountFragment"
+        android:label="Профиль"
+        tools:layout="@layout/fragment_account"
+        >
+        <action
+            android:id="@+id/action_nav_account_to_nav_settings"
+            app:destination="@id/nav_settings" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/nav_settings"
+        android:name="com.example.studyapplication.SettingsFragment"
+        android:label="Настройки"
+        tools:layout="@layout/fragment_settings"
+        >
+
+    </fragment>
+
+</navigation>

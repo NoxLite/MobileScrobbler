@@ -7,7 +7,7 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 
-class HistoryActivity: Fragment(R.layout.activity_history) {
+class HistoryFragment : Fragment(R.layout.fragment_history) {
     lateinit var viewModel: MainViewModel
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -22,13 +22,11 @@ class HistoryActivity: Fragment(R.layout.activity_history) {
         list.adapter = historyAdapter
 
         viewModel.tracks.observe(viewLifecycleOwner) { tracks ->
-            run {
-                val scrobbles: MutableList<Scrobble> = mutableListOf()
-                for ((id, elem) in tracks.withIndex()) {
-                    scrobbles += Scrobble(id, elem.getName(), elem.getArtist())
-                }
-                historyAdapter.submitList(scrobbles)
+            val scrobbles: MutableList<Scrobble> = mutableListOf()
+            for ((id, elem) in tracks.withIndex()) {
+                scrobbles += Scrobble(id, elem.getName(), elem.getArtist(), elem.getTime())
             }
+            historyAdapter.submitList(scrobbles)
         }
     }
 }

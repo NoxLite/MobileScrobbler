@@ -3,19 +3,15 @@
     <item
         android:id="@+id/nav_home"
         android:icon="@drawable/baseline_home_48"
-        android:title="Home" />
-
-    <item android:id="@+id/nav_history"
-        android:icon="@drawable/history"
-        android:title="History" />
+        android:title="Главная" />
 
     <item
         android:id="@+id/nav_stats"
         android:icon="@drawable/chart_line_variant"
-        android:title="Stats" />
+        android:title="Статистика" />
 
     <item
         android:id="@+id/nav_account"
         android:icon="@drawable/account_circle_outline"
-        android:title="Account" />
+        android:title="Аккаунт" />
 </menu>

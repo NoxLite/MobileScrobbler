@@ -1,85 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".StatsFragment"
     >
 
     <TextView
-        android:id="@+id/now_playing_text"
+        android:id="@+id/your_today_stats_text"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginTop="16dp"
-        android:text="Now Playing"
+        android:text="Сегодня"
         android:textSize="14sp"
         android:textStyle="bold"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/now_playing_card"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="8dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/now_playing_text">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:padding="12dp">
-
-            <ImageView
-                android:id="@+id/album_image"
-                android:layout_width="88dp"
-                android:layout_height="88dp"
-                android:contentDescription="Album cover"
-                android:scaleType="centerCrop"
-                android:src="@mipmap/ic_launcher_round"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <TextView
-                android:id="@+id/song_name_text"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_marginEnd="8dp"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="SONG_NAME"
-                android:textSize="20sp"
-                android:textStyle="bold"
-                app:layout_constraintBottom_toTopOf="@id/song_artist_text"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/album_image"
-                app:layout_constraintTop_toTopOf="@id/album_image"
-                app:layout_constraintVertical_chainStyle="packed" />
-
-            <TextView
-                android:id="@+id/song_artist_text"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
-                android:layout_marginTop="4dp"
-                android:layout_marginEnd="8dp"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:text="ARTIST_NAME"
-                android:textColor="?android:attr/textColorSecondary"
-                android:textSize="15sp"
-                app:layout_constraintBottom_toBottomOf="@id/album_image"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@id/album_image"
-                app:layout_constraintTop_toBottomOf="@id/song_name_text" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </com.google.android.material.card.MaterialCardView>
+        app:layout_constraintTop_toTopOf="parent"/>
 
     <LinearLayout
         android:id="@+id/stats_layout_1"
@@ -90,7 +28,7 @@
         android:orientation="horizontal"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/now_playing_card">
+        app:layout_constraintTop_toBottomOf="@id/your_today_stats_text">
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="0dp"
@@ -108,7 +46,7 @@
                     android:id="@+id/played_tracks_text"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Played Tracks"
+                    android:text="Треки"
                     android:textSize="14sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -154,7 +92,7 @@
                     android:id="@+id/played_minutes_label"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Played Minutes"
+                    android:text="Минуты"
                     android:textSize="14sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -206,7 +144,7 @@
                     android:id="@+id/played_artists_label"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Played Artists"
+                    android:text="Исполнители"
                     android:textSize="14sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -251,7 +189,7 @@
                     android:id="@+id/played_albums_label"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:text="Played Albums"
+                    android:text="Альбомы"
                     android:textSize="14sp"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
@@ -267,7 +205,6 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/played_albums_label"
                     />
-
                 <TextView
                     android:id="@+id/played_albums_counter"
                     android:layout_width="wrap_content"
@@ -278,7 +215,136 @@
                     app:layout_constraintBottom_toBottomOf="@id/albums_icon"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="@id/albums_icon" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+    <LinearLayout
+        android:id="@+id/stats_layout_3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginVertical="4dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        app:layout_constraintTop_toBottomOf="@id/stats_layout_2">
 
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_margin="4dp"
+            android:layout_weight="1">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="12dp">
+
+                <TextView
+                    android:id="@+id/favorite_artist_label"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:breakStrategy="balanced"
+                    android:ellipsize="end"
+                    android:gravity="top|start"
+                    android:hyphenationFrequency="none"
+                    android:maxLines="2"
+                    android:minLines="2"
+                    android:text="Любимый исполнитель"
+                    android:textSize="14sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/favorite_artist_image"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:layout_marginTop="8dp"
+                    android:contentDescription="Album cover"
+                    android:scaleType="centerCrop"
+                    android:src="@mipmap/ic_launcher_round"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/favorite_artist_label"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.RoundedCover.Medium" />
+
+                <TextView
+                    android:id="@+id/favorite_artist_text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:breakStrategy="balanced"
+                    android:ellipsize="end"
+                    android:hyphenationFrequency="none"
+                    android:maxLines="2"
+                    android:text="НАЗВАНИЕ_ЛЮБИМОГО_АРТИСТА"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/favorite_artist_image"
+                    app:layout_constraintVertical_bias="1.0" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_margin="4dp"
+            android:layout_weight="1">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="12dp">
+
+                <TextView
+                    android:id="@+id/favorite_track_label"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:breakStrategy="balanced"
+                    android:ellipsize="end"
+                    android:gravity="top|start"
+                    android:hyphenationFrequency="none"
+                    android:maxLines="2"
+                    android:minLines="2"
+                    android:text="Любимый трек"
+                    android:textSize="14sp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.google.android.material.imageview.ShapeableImageView
+                    android:id="@+id/favorite_track_image"
+                    android:layout_width="100dp"
+                    android:layout_height="100dp"
+                    android:layout_marginTop="8dp"
+                    android:contentDescription="Album cover"
+                    android:scaleType="centerCrop"
+                    android:src="@mipmap/ic_launcher_round"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/favorite_track_label"
+                    app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.RoundedCover.Medium" />
+
+                <TextView
+                    android:id="@+id/favorite_track_text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:breakStrategy="balanced"
+                    android:ellipsize="end"
+                    android:hyphenationFrequency="none"
+                    android:maxLines="2"
+                    android:text="НАЗВАНИЕ_ЛЮБИМОГО_ТРЕКА"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/favorite_track_image"
+                    app:layout_constraintVertical_bias="1.0" />
             </androidx.constraintlayout.widget.ConstraintLayout>
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
